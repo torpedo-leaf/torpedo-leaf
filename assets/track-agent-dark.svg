@@ -20,14 +20,14 @@
   <line x1="20" y1="42" x2="404" y2="42" stroke="#32302f" stroke-width="1"/>
 
   <!-- Structured Spec -->
-  <text x="22" y="66" class="mono k">runtime</text>
-  <text x="94" y="66" class="mono v" fill="#ebdbb2">Multi-agent orchestration <tspan fill="#665c54">·</tspan> gates</text>
+  <text x="22" y="66" class="mono k">focus</text>
+  <text x="94" y="66" class="mono v" fill="#ebdbb2">Personal agent workflows &amp; skills</text>
 
-  <text x="22" y="88" class="mono k">tooling</text>
-  <text x="94" y="88" class="mono v" fill="#ebdbb2">Terminal HUDs <tspan fill="#665c54">·</tspan> telemetry <tspan fill="#665c54">·</tspan> CLI</text>
+  <text x="22" y="88" class="mono k">public</text>
+  <text x="94" y="88" class="mono v" fill="#8ec07c" font-weight="600">torpedo-career-workbench ↗</text>
 
-  <text x="22" y="110" class="mono k">status</text>
-  <text x="94" y="110" class="mono v" fill="#8a8279">Active workspaces mostly private</text>
+  <text x="22" y="110" class="mono k">design</text>
+  <text x="94" y="110" class="mono v" fill="#8a8279">Evidence-driven · gates · zero-dep</text>
 
   <!-- Minimalist Agent Loop Micro-Graph -->
   <rect x="20" y="126" width="384" height="60" rx="7" fill="#17191a" stroke="#32302f" stroke-width="1"/>

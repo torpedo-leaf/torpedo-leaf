@@ -16,18 +16,18 @@
   <!-- Header -->
   <circle cx="24" cy="25" r="4" fill="#7aa2f7"/>
   <text x="36" y="29" class="mono idx" fill="#7aa2f7">01 / LLM INFERENCE INFRA</text>
-  <text x="400" y="29" text-anchor="end" class="mono lbl" fill="#665c54">SYSTEMS</text>
+  <text x="400" y="29" text-anchor="end" class="mono lbl" fill="#665c54">CORE WORK</text>
   <line x1="20" y1="42" x2="404" y2="42" stroke="#32302f" stroke-width="1"/>
 
   <!-- Structured Spec -->
-  <text x="22" y="66" class="mono k">serving</text>
-  <text x="94" y="66" class="mono v">SGLang <tspan fill="#665c54">·</tspan> vLLM <tspan fill="#665c54">·</tspan> PD disaggregation</text>
+  <text x="22" y="66" class="mono k">focus</text>
+  <text x="94" y="66" class="mono v">Inference framework optimization</text>
 
-  <text x="22" y="88" class="mono k">kernels</text>
-  <text x="94" y="88" class="mono v">Triton <tspan fill="#665c54">·</tspan> CUDA <tspan fill="#665c54">·</tspan> Ascend NPU</text>
+  <text x="22" y="88" class="mono k">serving</text>
+  <text x="94" y="88" class="mono v">SGLang <tspan fill="#665c54">·</tspan> vLLM <tspan fill="#665c54">·</tspan> PD <tspan fill="#665c54">·</tspan> multimodal</text>
 
-  <text x="22" y="110" class="mono k">method</text>
-  <text x="94" y="110" class="mono v">Profiling <tspan fill="#665c54">·</tspan> memory walls <tspan fill="#665c54">·</tspan> multimodal</text>
+  <text x="22" y="110" class="mono k">kernels</text>
+  <text x="94" y="110" class="mono v">Triton <tspan fill="#665c54">·</tspan> CUDA <tspan fill="#665c54">·</tspan> Ascend NPU</text>
 
   <!-- Minimalist Roofline Micro-Plot -->
   <rect x="20" y="126" width="384" height="60" rx="7" fill="#17191a" stroke="#32302f" stroke-width="1"/>

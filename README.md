@@ -11,11 +11,11 @@
     <source media="(prefers-color-scheme: dark)" srcset="./assets/track-infra-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/track-infra-light.svg" />
     <img alt="01 / LLM Inference Infra" src="./assets/track-infra-dark.svg" width="49%" />
-  </picture>&nbsp;<picture>
+  </picture>&nbsp;<a href="https://github.com/at0rp1d0i-cell/torpedo-career-workbench"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/track-agent-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/track-agent-light.svg" />
-    <img alt="02 / Agent Engineering" src="./assets/track-agent-dark.svg" width="49%" />
-  </picture>
+    <img alt="02 / Agent Engineering — torpedo-career-workbench" src="./assets/track-agent-dark.svg" width="49%" />
+  </picture></a>
 </p>
 
 <p align="center">

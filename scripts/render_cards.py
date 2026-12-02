@@ -269,18 +269,18 @@ def render_track_infra(t: dict[str, str]) -> str:
   <!-- Header -->
   <circle cx="24" cy="25" r="4" fill="{t["cobalt"]}"/>
   <text x="36" y="29" class="mono idx" fill="{t["cobalt"]}">01 / LLM INFERENCE INFRA</text>
-  <text x="400" y="29" text-anchor="end" class="mono lbl" fill="{t["dim"]}">SYSTEMS</text>
+  <text x="400" y="29" text-anchor="end" class="mono lbl" fill="{t["dim"]}">CORE WORK</text>
   <line x1="20" y1="42" x2="404" y2="42" stroke="{t["divider"]}" stroke-width="1"/>
 
   <!-- Structured Spec -->
-  <text x="22" y="66" class="mono k">serving</text>
-  <text x="94" y="66" class="mono v">SGLang <tspan fill="{t["dim"]}">·</tspan> vLLM <tspan fill="{t["dim"]}">·</tspan> PD disaggregation</text>
+  <text x="22" y="66" class="mono k">focus</text>
+  <text x="94" y="66" class="mono v">Inference framework optimization</text>
 
-  <text x="22" y="88" class="mono k">kernels</text>
-  <text x="94" y="88" class="mono v">Triton <tspan fill="{t["dim"]}">·</tspan> CUDA <tspan fill="{t["dim"]}">·</tspan> Ascend NPU</text>
+  <text x="22" y="88" class="mono k">serving</text>
+  <text x="94" y="88" class="mono v">SGLang <tspan fill="{t["dim"]}">·</tspan> vLLM <tspan fill="{t["dim"]}">·</tspan> PD <tspan fill="{t["dim"]}">·</tspan> multimodal</text>
 
-  <text x="22" y="110" class="mono k">method</text>
-  <text x="94" y="110" class="mono v">Profiling <tspan fill="{t["dim"]}">·</tspan> memory walls <tspan fill="{t["dim"]}">·</tspan> multimodal</text>
+  <text x="22" y="110" class="mono k">kernels</text>
+  <text x="94" y="110" class="mono v">Triton <tspan fill="{t["dim"]}">·</tspan> CUDA <tspan fill="{t["dim"]}">·</tspan> Ascend NPU</text>
 
   <!-- Minimalist Roofline Micro-Plot -->
   <rect x="20" y="126" width="384" height="60" rx="7" fill="{t["panel"]}" stroke="{t["panel_border"]}" stroke-width="1"/>
@@ -327,14 +327,14 @@ def render_track_agent(t: dict[str, str]) -> str:
   <line x1="20" y1="42" x2="404" y2="42" stroke="{t["divider"]}" stroke-width="1"/>
 
   <!-- Structured Spec -->
-  <text x="22" y="66" class="mono k">runtime</text>
-  <text x="94" y="66" class="mono v" fill="{t["primary"]}">Multi-agent orchestration <tspan fill="{t["dim"]}">·</tspan> gates</text>
+  <text x="22" y="66" class="mono k">focus</text>
+  <text x="94" y="66" class="mono v" fill="{t["primary"]}">Personal agent workflows &amp; skills</text>
 
-  <text x="22" y="88" class="mono k">tooling</text>
-  <text x="94" y="88" class="mono v" fill="{t["primary"]}">Terminal HUDs <tspan fill="{t["dim"]}">·</tspan> telemetry <tspan fill="{t["dim"]}">·</tspan> CLI</text>
+  <text x="22" y="88" class="mono k">public</text>
+  <text x="94" y="88" class="mono v" fill="{t["sage"]}" font-weight="600">torpedo-career-workbench ↗</text>
 
-  <text x="22" y="110" class="mono k">status</text>
-  <text x="94" y="110" class="mono v" fill="{t["muted"]}">Active workspaces mostly private</text>
+  <text x="22" y="110" class="mono k">design</text>
+  <text x="94" y="110" class="mono v" fill="{t["muted"]}">Evidence-driven · gates · zero-dep</text>
 
   <!-- Minimalist Agent Loop Micro-Graph -->
   <rect x="20" y="126" width="384" height="60" rx="7" fill="{t["panel"]}" stroke="{t["panel_border"]}" stroke-width="1"/>
