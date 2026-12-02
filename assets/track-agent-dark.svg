@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="424" height="204" viewBox="0 0 424 204" role="img" aria-label="Track 02: Agent Engineering">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "SF Mono", "Fira Code", Consolas, Menlo, monospace; }
+
+      .idx { font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; }
+      .k { font-size: 11.5px; fill: #665c54; }
+      .v { font-size: 11.5px; }
+      .lbl { font-size: 9.5px; }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="423" height="203" rx="12" fill="#1d2021" stroke="#3c3836" stroke-width="1"/>
+
+  <!-- Header -->
+  <circle cx="24" cy="25" r="4" fill="#8ec07c"/>
+  <text x="36" y="29" class="mono idx" fill="#8ec07c">02 / AGENT ENGINEERING</text>
+  <text x="400" y="29" text-anchor="end" class="mono lbl" fill="#665c54">WORKFLOWS</text>
+  <line x1="20" y1="42" x2="404" y2="42" stroke="#32302f" stroke-width="1"/>
+
+  <!-- Structured Spec -->
+  <text x="22" y="66" class="mono k">runtime</text>
+  <text x="94" y="66" class="mono v" fill="#ebdbb2">Multi-agent orchestration <tspan fill="#665c54">·</tspan> gates</text>
+
+  <text x="22" y="88" class="mono k">tooling</text>
+  <text x="94" y="88" class="mono v" fill="#ebdbb2">Terminal HUDs <tspan fill="#665c54">·</tspan> telemetry <tspan fill="#665c54">·</tspan> CLI</text>
+
+  <text x="22" y="110" class="mono k">status</text>
+  <text x="94" y="110" class="mono v" fill="#8a8279">Active workspaces mostly private</text>
+
+  <!-- Minimalist Agent Loop Micro-Graph -->
+  <rect x="20" y="126" width="384" height="60" rx="7" fill="#17191a" stroke="#32302f" stroke-width="1"/>
+  <text x="32" y="141" class="mono lbl" fill="#665c54">AGENT LOOP</text>
+  <text x="392" y="141" text-anchor="end" class="mono lbl" fill="#8ec07c">verified handoffs</text>
+
+  <!-- Nodes -->
+  <rect x="34" y="148" width="66" height="23" rx="5" fill="#222f24" stroke="#8ec07c" stroke-width="1.15"/>
+  <text x="67" y="163" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#8ec07c">Lead</text>
+
+  <line x1="100" y1="159.5" x2="122" y2="159.5" stroke="#8a8279" stroke-width="1.2"/>
+  <polygon points="122,156.5 128,159.5 122,162.5" fill="#8a8279"/>
+
+  <rect x="129" y="148" width="66" height="23" rx="5" fill="#212e2b" stroke="#83a598" stroke-width="1.15"/>
+  <text x="162" y="163" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#83a598">Plan</text>
+
+  <line x1="195" y1="159.5" x2="217" y2="159.5" stroke="#8a8279" stroke-width="1.2"/>
+  <polygon points="217,156.5 223,159.5 217,162.5" fill="#8a8279"/>
+
+  <rect x="224" y="148" width="76" height="23" rx="5" fill="#1f2a40" stroke="#7aa2f7" stroke-width="1.15"/>
+  <text x="262" y="163" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#7aa2f7">Workers</text>
+
+  <line x1="300" y1="159.5" x2="322" y2="159.5" stroke="#8a8279" stroke-width="1.2"/>
+  <polygon points="322,156.5 328,159.5 322,162.5" fill="#8a8279"/>
+
+  <rect x="329" y="148" width="63" height="23" rx="5" fill="#332a18" stroke="#fabd2f" stroke-width="1.15"/>
+  <text x="360.5" y="163" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#fabd2f">Gate</text>
+
+  <!-- Subtle feedback return trace along bottom -->
+  <path d="M 360.5 171 L 360.5 179 L 67 179 L 67 174" fill="none" stroke="#8ec07c" stroke-width="1" stroke-dasharray="3 2.5" opacity="0.7"/>
+  <polygon points="64.5,175 67,171 69.5,175" fill="#8ec07c" opacity="0.8"/>
+</svg>
