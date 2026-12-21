@@ -6,7 +6,7 @@
 
       .idx { font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; }
       .k { font-size: 11.5px; fill: #665c54; }
-      .v { font-size: 11.5px; fill: #ebdbb2; }
+      .v { font-size: 11.5px; }
       .lbl { font-size: 9.5px; }
     </style>
   </defs>
@@ -20,14 +20,14 @@
   <line x1="20" y1="42" x2="404" y2="42" stroke="#32302f" stroke-width="1"/>
 
   <!-- Structured Spec -->
-  <text x="22" y="66" class="mono k">focus</text>
-  <text x="94" y="66" class="mono v">Inference framework optimization</text>
+  <text x="22" y="66" class="mono k">stack</text>
+  <text x="94" y="66" class="mono v" fill="#ebdbb2">SGLang <tspan fill="#665c54">·</tspan> vLLM <tspan fill="#665c54">·</tspan> Triton <tspan fill="#665c54">·</tspan> CUDA <tspan fill="#665c54">·</tspan> NPU</text>
 
-  <text x="22" y="88" class="mono k">serving</text>
-  <text x="94" y="88" class="mono v">SGLang <tspan fill="#665c54">·</tspan> vLLM <tspan fill="#665c54">·</tspan> PD <tspan fill="#665c54">·</tspan> multimodal</text>
+  <text x="22" y="88" class="mono k">public</text>
+  <text x="94" y="88" class="mono v" fill="#7aa2f7" font-weight="600">minimax-m4-architecture-analysis ↗</text>
 
-  <text x="22" y="110" class="mono k">kernels</text>
-  <text x="94" y="110" class="mono v">Triton <tspan fill="#665c54">·</tspan> CUDA <tspan fill="#665c54">·</tspan> Ascend NPU</text>
+  <text x="22" y="110" class="mono k">topics</text>
+  <text x="94" y="110" class="mono v" fill="#8a8279">MSA2 · 2-Layer Lookahead · MFlashKV</text>
 
   <!-- Minimalist Roofline Micro-Plot -->
   <rect x="20" y="126" width="384" height="60" rx="7" fill="#17191a" stroke="#32302f" stroke-width="1"/>

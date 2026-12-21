@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-dependency SVG Bento Console generator for at0rp1d0i-cell GitHub Profile."""
+"""Zero-dependency SVG Bento Console generator for torpedo-leaf GitHub Profile."""
 
 from __future__ import annotations
 
@@ -200,7 +200,7 @@ def render_hero(t: dict[str, str]) -> str:
   <rect x="168" y="57" width="7" height="13" rx="1" fill="{t["sage"]}" class="cursor"/>
 
   <text x="28" y="106" class="sans handle">torpedo_leaf</text>
-  <text x="192" y="105" class="mono login">/ at0rp1d0i-cell</text>
+  <text x="192" y="105" class="mono login">/ torpedo-leaf</text>
 
   <text x="28" y="130" class="sans tagline">LLM Inference Infra &amp; Serving  <tspan fill="{t["dim"]}">·</tspan>  Agent Engineering</text>
 
@@ -259,7 +259,7 @@ def render_track_infra(t: dict[str, str]) -> str:
     <style>{COMMON_FONT_CSS}
       .idx {{ font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; }}
       .k {{ font-size: 11.5px; fill: {t["dim"]}; }}
-      .v {{ font-size: 11.5px; fill: {t["primary"]}; }}
+      .v {{ font-size: 11.5px; }}
       .lbl {{ font-size: 9.5px; }}
     </style>
   </defs>
@@ -273,14 +273,14 @@ def render_track_infra(t: dict[str, str]) -> str:
   <line x1="20" y1="42" x2="404" y2="42" stroke="{t["divider"]}" stroke-width="1"/>
 
   <!-- Structured Spec -->
-  <text x="22" y="66" class="mono k">focus</text>
-  <text x="94" y="66" class="mono v">Inference framework optimization</text>
+  <text x="22" y="66" class="mono k">stack</text>
+  <text x="94" y="66" class="mono v" fill="{t["primary"]}">SGLang <tspan fill="{t["dim"]}">·</tspan> vLLM <tspan fill="{t["dim"]}">·</tspan> Triton <tspan fill="{t["dim"]}">·</tspan> CUDA <tspan fill="{t["dim"]}">·</tspan> NPU</text>
 
-  <text x="22" y="88" class="mono k">serving</text>
-  <text x="94" y="88" class="mono v">SGLang <tspan fill="{t["dim"]}">·</tspan> vLLM <tspan fill="{t["dim"]}">·</tspan> PD <tspan fill="{t["dim"]}">·</tspan> multimodal</text>
+  <text x="22" y="88" class="mono k">public</text>
+  <text x="94" y="88" class="mono v" fill="{t["cobalt"]}" font-weight="600">minimax-m4-architecture-analysis ↗</text>
 
-  <text x="22" y="110" class="mono k">kernels</text>
-  <text x="94" y="110" class="mono v">Triton <tspan fill="{t["dim"]}">·</tspan> CUDA <tspan fill="{t["dim"]}">·</tspan> Ascend NPU</text>
+  <text x="22" y="110" class="mono k">topics</text>
+  <text x="94" y="110" class="mono v" fill="{t["muted"]}">MSA2 · 2-Layer Lookahead · MFlashKV</text>
 
   <!-- Minimalist Roofline Micro-Plot -->
   <rect x="20" y="126" width="384" height="60" rx="7" fill="{t["panel"]}" stroke="{t["panel_border"]}" stroke-width="1"/>
@@ -328,13 +328,13 @@ def render_track_agent(t: dict[str, str]) -> str:
 
   <!-- Structured Spec -->
   <text x="22" y="66" class="mono k">focus</text>
-  <text x="94" y="66" class="mono v" fill="{t["primary"]}">Personal agent workflows &amp; skills</text>
+  <text x="94" y="66" class="mono v" fill="{t["primary"]}">Agent workflows &amp; inference tooling</text>
 
   <text x="22" y="88" class="mono k">public</text>
-  <text x="94" y="88" class="mono v" fill="{t["sage"]}" font-weight="600">torpedo-career-workbench ↗</text>
+  <text x="94" y="88" class="mono v"><tspan fill="{t["sage"]}" font-weight="600">hamlets ↗</tspan> <tspan fill="{t["dim"]}">·</tspan> <tspan fill="{t["muted"]}">AST focus &amp; impact</tspan></text>
 
   <text x="22" y="110" class="mono k">design</text>
-  <text x="94" y="110" class="mono v" fill="{t["muted"]}">Evidence-driven · gates · zero-dep</text>
+  <text x="94" y="110" class="mono v" fill="{t["muted"]}">Offline · pure-AST · zero-dep</text>
 
   <!-- Minimalist Agent Loop Micro-Graph -->
   <rect x="20" y="126" width="384" height="60" rx="7" fill="{t["panel"]}" stroke="{t["panel_border"]}" stroke-width="1"/>
@@ -442,7 +442,7 @@ def render_upstream(t: dict[str, str], prs: list[dict]) -> str:
 
   <!-- Footer -->
   <line x1="20" y1="{footer_line_y}" x2="840" y2="{footer_line_y}" stroke="{t["divider"]}" stroke-width="1"/>
-  <text x="22" y="{footer_y}" class="mono lbl"><tspan fill="{t["sage"]}">$</tspan> gh search prs --author at0rp1d0i-cell --merged</text>
+  <text x="22" y="{footer_y}" class="mono lbl"><tspan fill="{t["sage"]}">$</tspan> gh search prs --author torpedo-leaf --merged</text>
   <text x="838" y="{footer_y}" text-anchor="end" class="mono lbl">auto-synced via github actions · click to view all</text>
 </svg>
 '''

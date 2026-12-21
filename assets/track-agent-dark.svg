@@ -21,13 +21,13 @@
 
   <!-- Structured Spec -->
   <text x="22" y="66" class="mono k">focus</text>
-  <text x="94" y="66" class="mono v" fill="#ebdbb2">Personal agent workflows &amp; skills</text>
+  <text x="94" y="66" class="mono v" fill="#ebdbb2">Agent workflows &amp; inference tooling</text>
 
   <text x="22" y="88" class="mono k">public</text>
-  <text x="94" y="88" class="mono v" fill="#8ec07c" font-weight="600">torpedo-career-workbench ↗</text>
+  <text x="94" y="88" class="mono v"><tspan fill="#8ec07c" font-weight="600">hamlets ↗</tspan> <tspan fill="#665c54">·</tspan> <tspan fill="#8a8279">AST focus &amp; impact</tspan></text>
 
   <text x="22" y="110" class="mono k">design</text>
-  <text x="94" y="110" class="mono v" fill="#8a8279">Evidence-driven · gates · zero-dep</text>
+  <text x="94" y="110" class="mono v" fill="#8a8279">Offline · pure-AST · zero-dep</text>
 
   <!-- Minimalist Agent Loop Micro-Graph -->
   <rect x="20" y="126" width="384" height="60" rx="7" fill="#17191a" stroke="#32302f" stroke-width="1"/>

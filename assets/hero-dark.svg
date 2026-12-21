@@ -40,7 +40,7 @@
   <rect x="168" y="57" width="7" height="13" rx="1" fill="#8ec07c" class="cursor"/>
 
   <text x="28" y="106" class="sans handle">torpedo_leaf</text>
-  <text x="192" y="105" class="mono login">/ at0rp1d0i-cell</text>
+  <text x="192" y="105" class="mono login">/ torpedo-leaf</text>
 
   <text x="28" y="130" class="sans tagline">LLM Inference Infra &amp; Serving  <tspan fill="#665c54">·</tspan>  Agent Engineering</text>
 

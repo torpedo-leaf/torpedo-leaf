@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "upstream.json"
 RENDER_SCRIPT = ROOT / "scripts" / "render_cards.py"
-USERNAME = "at0rp1d0i-cell"
+USERNAME = "torpedo-leaf"
 
 
 def fetch_merged_upstream_prs(username: str, token: str | None) -> list[dict]:

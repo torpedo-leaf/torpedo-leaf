@@ -1,6 +1,34 @@
 {
-  "username": "at0rp1d0i-cell",
+  "username": "torpedo-leaf",
   "prs": [
+    {
+      "repo": "smg-project/smg",
+      "number": 12170,
+      "title": "fix(routing): key Messages requests on their images, documents and uploads",
+      "merged_at": "2026-12-16T08:51:11Z",
+      "url": "https://github.com/smg-project/smg/pull/12170"
+    },
+    {
+      "repo": "sgl-project/sglang",
+      "number": 56684,
+      "title": "[Fix] encoder: Fix premature EmbeddingPool slot reuse under concurrent requests",
+      "merged_at": "2026-12-15T03:58:33Z",
+      "url": "https://github.com/sgl-project/sglang/pull/56684"
+    },
+    {
+      "repo": "sgl-project/sglang",
+      "number": 54560,
+      "title": "[Perf] tokenizer_manager: Strip unused multimodal pixel tensors on PD decode dispatch",
+      "merged_at": "2026-12-14T23:59:37Z",
+      "url": "https://github.com/sgl-project/sglang/pull/54560"
+    },
+    {
+      "repo": "smg-project/smg",
+      "number": 12130,
+      "title": "perf(gateway)!: break AppContext-WorkflowEngines auto-trait cycle with WorkflowEnginesSlot",
+      "merged_at": "2026-12-14T15:00:42Z",
+      "url": "https://github.com/smg-project/smg/pull/12130"
+    },
     {
       "repo": "flagos-ai/FlagGems-sglang",
       "number": 59,
