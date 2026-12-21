@@ -17,12 +17,12 @@ RENDER_SCRIPT = ROOT / "scripts" / "render_cards.py"
 USERNAME = "torpedo-leaf"
 
 
-def fetch_merged_upstream_prs(username: str, token: str | None) -> list[dict]:
-    query = urllib.parse.quote(f"type:pr author:{username} is:merged -user:{username}")
-    url = f"https://api.github.com/search/issues?q={query}&sort=updated&order=desc&per_page=30"
+def _github_search(query_str: str, token: str | None, per_page: int = 50) -> dict:
+    query = urllib.parse.quote(query_str)
+    url = f"https://api.github.com/search/issues?q={query}&sort=updated&order=desc&per_page={per_page}"
     headers = {
         "Accept": "application/vnd.github+json",
-        "User-Agent": f"{username}-profile-sync",
+        "User-Agent": f"{USERNAME}-profile-sync",
         "X-GitHub-Api-Version": "2022-11-28",
     }
     if token:
@@ -30,7 +30,11 @@ def fetch_merged_upstream_prs(username: str, token: str | None) -> list[dict]:
 
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=20) as resp:
-        payload = json.loads(resp.read().decode("utf-8"))
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def fetch_merged_upstream_prs(username: str, token: str | None) -> list[dict]:
+    payload = _github_search(f"type:pr author:{username} is:merged -user:{username}", token, per_page=50)
 
     prs = []
     for item in payload.get("items", []):
@@ -55,10 +59,16 @@ def fetch_merged_upstream_prs(username: str, token: str | None) -> list[dict]:
     return prs
 
 
+def fetch_open_upstream_pr_count(username: str, token: str | None) -> int:
+    payload = _github_search(f"type:pr author:{username} is:open -user:{username}", token, per_page=1)
+    return int(payload.get("total_count", 0))
+
+
 def main() -> None:
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     prs = fetch_merged_upstream_prs(USERNAME, token)
-    new_data = {"username": USERNAME, "prs": prs}
+    open_count = fetch_open_upstream_pr_count(USERNAME, token)
+    new_data = {"username": USERNAME, "open_count": open_count, "prs": prs}
 
     old_data = None
     if DATA_PATH.exists():
@@ -70,9 +80,9 @@ def main() -> None:
     if old_data != new_data:
         DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
         DATA_PATH.write_text(json.dumps(new_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"Updated {DATA_PATH} with {len(prs)} merged upstream PR(s).")
+        print(f"Updated {DATA_PATH} with {len(prs)} merged and {open_count} open upstream PR(s).")
     else:
-        print(f"No upstream PR changes ({len(prs)} merged PR(s)).")
+        print(f"No upstream PR changes ({len(prs)} merged, {open_count} open).")
 
     subprocess.run([sys.executable, str(RENDER_SCRIPT)], check=True)
 

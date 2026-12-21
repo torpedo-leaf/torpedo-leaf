@@ -21,7 +21,7 @@
 
   <!-- Structured Spec -->
   <text x="22" y="66" class="mono k">stack</text>
-  <text x="94" y="66" class="mono v" fill="#282828">SGLang <tspan fill="#928374">·</tspan> vLLM <tspan fill="#928374">·</tspan> Triton <tspan fill="#928374">·</tspan> CUDA <tspan fill="#928374">·</tspan> NPU</text>
+  <text x="94" y="66" class="mono v" fill="#282828">SGLang <tspan fill="#928374">·</tspan> SMG <tspan fill="#928374">·</tspan> vLLM <tspan fill="#928374">·</tspan> Triton <tspan fill="#928374">·</tspan> NPU</text>
 
   <text x="22" y="88" class="mono k">public</text>
   <text x="94" y="88" class="mono v" fill="#2c5ea8" font-weight="600">minimax-m4-architecture-analysis ↗</text>

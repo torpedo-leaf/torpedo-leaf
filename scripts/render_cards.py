@@ -207,7 +207,7 @@ def render_hero(t: dict[str, str]) -> str:
   <line x1="28" y1="147" x2="452" y2="147" stroke="{t["divider"]}" stroke-width="1"/>
 
   <text x="28" y="172" class="mono k">serving</text>
-  <text x="102" y="172" class="mono v"><tspan fill="{t["cobalt"]}">SGLang</tspan> <tspan fill="{t["dim"]}">·</tspan> vLLM <tspan fill="{t["dim"]}">·</tspan> PD disaggregation</text>
+  <text x="102" y="172" class="mono v"><tspan fill="{t["cobalt"]}">SGLang</tspan> <tspan fill="{t["dim"]}">·</tspan> SMG (Rust) <tspan fill="{t["dim"]}">·</tspan> vLLM <tspan fill="{t["dim"]}">·</tspan> PD</text>
 
   <text x="28" y="196" class="mono k">kernels</text>
   <text x="102" y="196" class="mono v">Triton <tspan fill="{t["dim"]}">·</tspan> CUDA <tspan fill="{t["dim"]}">·</tspan> Ascend NPU (<tspan fill="{t["terra"]}">torch_npu</tspan>)</text>
@@ -274,7 +274,7 @@ def render_track_infra(t: dict[str, str]) -> str:
 
   <!-- Structured Spec -->
   <text x="22" y="66" class="mono k">stack</text>
-  <text x="94" y="66" class="mono v" fill="{t["primary"]}">SGLang <tspan fill="{t["dim"]}">·</tspan> vLLM <tspan fill="{t["dim"]}">·</tspan> Triton <tspan fill="{t["dim"]}">·</tspan> CUDA <tspan fill="{t["dim"]}">·</tspan> NPU</text>
+  <text x="94" y="66" class="mono v" fill="{t["primary"]}">SGLang <tspan fill="{t["dim"]}">·</tspan> SMG <tspan fill="{t["dim"]}">·</tspan> vLLM <tspan fill="{t["dim"]}">·</tspan> Triton <tspan fill="{t["dim"]}">·</tspan> NPU</text>
 
   <text x="22" y="88" class="mono k">public</text>
   <text x="94" y="88" class="mono v" fill="{t["cobalt"]}" font-weight="600">minimax-m4-architecture-analysis ↗</text>
@@ -370,55 +370,120 @@ def render_track_agent(t: dict[str, str]) -> str:
 '''
 
 
-def render_upstream(t: dict[str, str], prs: list[dict]) -> str:
-    shown = prs[:8]
-    row_h = 30
-    header_h = 48
+UPSTREAM_REPO_ORDER = (
+    "sgl-project/sglang",
+    "smg-project/smg",
+    "flagos-ai/flaggems-sglang",
+)
+
+
+def group_upstream_prs(prs: list[dict], max_rows: int = 8) -> list[list[dict]]:
+    buckets: dict[str, list[dict]] = {}
+    for pr in sorted(prs, key=lambda p: p.get("merged_at") or "", reverse=True):
+        key = str(pr.get("repo", "")).lower()
+        buckets.setdefault(key, []).append(pr)
+
+    ordered_keys = [k for k in UPSTREAM_REPO_ORDER if k in buckets]
+    extra_keys = [k for k in buckets if k not in UPSTREAM_REPO_ORDER]
+    all_keys = ordered_keys + extra_keys
+
+    if len(prs) <= max_rows:
+        return [buckets[k] for k in all_keys]
+
+    # Ensure each project keeps at least its newest merged PR before filling remaining slots by recency.
+    selected: dict[str, list[dict]] = {k: [buckets[k][0]] for k in all_keys[:max_rows]}
+    remaining_slots = max_rows - len(selected)
+    if remaining_slots > 0:
+        leftovers = [
+            (k, pr)
+            for k in selected
+            for pr in buckets[k][1:]
+        ]
+        leftovers.sort(key=lambda item: item[1].get("merged_at") or "", reverse=True)
+        for k, pr in leftovers[:remaining_slots]:
+            selected[k].append(pr)
+    return [selected[k] for k in all_keys if k in selected]
+
+
+def render_upstream(t: dict[str, str], prs: list[dict], open_count: int = 0) -> str:
+    groups = group_upstream_prs(prs, max_rows=8)
+    row_h = 28
+    group_gap = 14
+    header_h = 46
     footer_h = 36
     body_pad_top = 12
-    body_pad_bottom = 8
-    rows_count = max(1, len(shown))
-    height = header_h + body_pad_top + rows_count * row_h + body_pad_bottom + footer_h
+    body_pad_bottom = 10
 
-    count_label = f"{len(prs)} merged"
     row_els = []
-    if shown:
-        for i, pr in enumerate(shown):
-            y_base = header_h + body_pad_top + i * row_h
-            cy = y_base + 14
-            repo_ref = f"{pr['repo']}#{pr['number']}"
-            repo_disp = truncate(repo_ref, 30)
-            title_disp = truncate(pr["title"], 72)
-            date_disp = (pr.get("merged_at") or "")[:10]
-
-            if i > 0:
+    y_cursor = header_h + body_pad_top
+    if groups:
+        for g_idx, group in enumerate(groups):
+            if g_idx > 0:
+                sep_y = y_cursor + group_gap / 2
                 row_els.append(
-                    f'  <line x1="22" y1="{y_base - 4}" x2="838" y2="{y_base - 4}" stroke="{t["divider"]}" stroke-width="0.8" opacity="0.65"/>'
+                    f'  <line x1="22" y1="{sep_y:.1f}" x2="838" y2="{sep_y:.1f}" '
+                    f'stroke="{t["border"]}" stroke-width="1" stroke-dasharray="4 4" opacity="0.85"/>'
                 )
-            row_els.append(
-                f'  <rect x="22" y="{cy - 10}" width="54" height="17" rx="8.5" fill="{t["purple_bg"]}" stroke="{t["purple"]}" stroke-width="1"/>'
-            )
-            row_els.append(
-                f'  <text x="49" y="{cy + 2}" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="{t["purple"]}">MERGED</text>'
-            )
-            row_els.append(
-                f'  <text x="88" y="{cy + 2.5}" class="mono" font-size="11.5" font-weight="600" fill="{t["primary"]}">{esc(repo_disp)}</text>'
-            )
-            row_els.append(
-                f'  <text x="322" y="{cy + 2.5}" class="sans" font-size="12" fill="{t["secondary"]}">{esc(title_disp)}</text>'
-            )
-            row_els.append(
-                f'  <text x="838" y="{cy + 2.5}" text-anchor="end" class="mono" font-size="11" fill="{t["muted"]}">{esc(date_disp)}</text>'
-            )
-    else:
-        y_base = header_h + body_pad_top + 16
-        row_els.append(
-            f'  <text x="24" y="{y_base}" class="mono" font-size="11.5" fill="{t["muted"]}">No merged upstream PRs indexed yet.</text>'
-        )
+                y_cursor += group_gap
+            for pr in group:
+                cy = y_cursor + row_h / 2
+                repo_ref = f"{pr['repo']}#{pr['number']}"
+                repo_disp = truncate(repo_ref, 30)
+                title_disp = truncate(pr["title"], 70)
+                date_disp = (pr.get("merged_at") or "")[:10]
 
+                row_els.append(
+                    f'  <rect x="22" y="{cy - 9:.1f}" width="54" height="17" rx="8.5" fill="{t["purple_bg"]}" stroke="{t["purple"]}" stroke-width="1"/>'
+                )
+                row_els.append(
+                    f'  <text x="49" y="{cy + 3:.1f}" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="{t["purple"]}">MERGED</text>'
+                )
+                row_els.append(
+                    f'  <text x="88" y="{cy + 3.5:.1f}" class="mono" font-size="11.5" font-weight="600" fill="{t["primary"]}">{esc(repo_disp)}</text>'
+                )
+                row_els.append(
+                    f'  <text x="316" y="{cy + 3.5:.1f}" class="sans" font-size="12" fill="{t["secondary"]}">{esc(title_disp)}</text>'
+                )
+                row_els.append(
+                    f'  <text x="838" y="{cy + 3.5:.1f}" text-anchor="end" class="mono" font-size="11" fill="{t["muted"]}">{esc(date_disp)}</text>'
+                )
+                y_cursor += row_h
+    else:
+        row_els.append(
+            f'  <text x="24" y="{y_cursor + 16}" class="mono" font-size="11.5" fill="{t["muted"]}">No merged upstream PRs indexed yet.</text>'
+        )
+        y_cursor += row_h
+
+    height = int(y_cursor + body_pad_bottom + footer_h)
     rows_svg = "\n".join(row_els)
     footer_y = height - 14
     footer_line_y = height - footer_h
+
+    # Header status pills (right-aligned to x=838)
+    pill_els = []
+    right_edge = 838
+    if open_count > 0:
+        open_label = f"{open_count} open"
+        open_w = max(62, int(len(open_label) * 6.4) + 20)
+        open_x = right_edge - open_w
+        pill_els.append(
+            f'  <rect x="{open_x}" y="14" width="{open_w}" height="19" rx="9.5" fill="{t["sage_bg"]}" stroke="{t["sage"]}" stroke-width="1"/>'
+        )
+        pill_els.append(
+            f'  <text x="{open_x + open_w / 2:.1f}" y="27" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="{t["sage"]}">{esc(open_label)}</text>'
+        )
+        right_edge = open_x - 8
+
+    merged_label = f"{len(prs)} merged"
+    merged_w = max(72, int(len(merged_label) * 6.4) + 20)
+    merged_x = right_edge - merged_w
+    pill_els.append(
+        f'  <rect x="{merged_x}" y="14" width="{merged_w}" height="19" rx="9.5" fill="{t["purple_bg"]}" stroke="{t["purple"]}" stroke-width="1"/>'
+    )
+    pill_els.append(
+        f'  <text x="{merged_x + merged_w / 2:.1f}" y="27" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="{t["purple"]}">{esc(merged_label)}</text>'
+    )
+    pills_svg = "\n".join(pill_els)
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="860" height="{height}" viewBox="0 0 860 {height}" role="img" aria-label="Track 03: Upstream Contributions">
   <defs>
@@ -433,11 +498,10 @@ def render_upstream(t: dict[str, str], prs: list[dict]) -> str:
   <!-- Header -->
   <circle cx="24" cy="24" r="4" fill="{t["purple"]}"/>
   <text x="36" y="28" class="mono idx" fill="{t["purple"]}">03 / UPSTREAM CONTRIBUTIONS</text>
-  <rect x="760" y="14" width="78" height="19" rx="9.5" fill="{t["purple_bg"]}" stroke="{t["purple"]}" stroke-width="1"/>
-  <text x="799" y="27" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="{t["purple"]}">{esc(count_label)}</text>
+{pills_svg}
   <line x1="20" y1="44" x2="840" y2="44" stroke="{t["divider"]}" stroke-width="1"/>
 
-  <!-- Merged PR Ledger Rows -->
+  <!-- Merged PR Ledger Rows (grouped by project) -->
 {rows_svg}
 
   <!-- Footer -->
@@ -452,14 +516,15 @@ def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     prs = data.get("prs", [])
+    open_count = int(data.get("open_count", 0))
 
     for name, palette in THEMES.items():
         (ASSETS_DIR / f"hero-{name}.svg").write_text(render_hero(palette), encoding="utf-8")
         (ASSETS_DIR / f"track-infra-{name}.svg").write_text(render_track_infra(palette), encoding="utf-8")
         (ASSETS_DIR / f"track-agent-{name}.svg").write_text(render_track_agent(palette), encoding="utf-8")
-        (ASSETS_DIR / f"upstream-{name}.svg").write_text(render_upstream(palette, prs), encoding="utf-8")
+        (ASSETS_DIR / f"upstream-{name}.svg").write_text(render_upstream(palette, prs, open_count), encoding="utf-8")
 
-    print(f"Rendered 8 SVG cards into {ASSETS_DIR} ({len(prs)} merged upstream PRs).")
+    print(f"Rendered 8 SVG cards into {ASSETS_DIR} ({len(prs)} merged, {open_count} open upstream PRs).")
 
 
 if __name__ == "__main__":

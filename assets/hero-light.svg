@@ -47,7 +47,7 @@
   <line x1="28" y1="147" x2="452" y2="147" stroke="#e2d7c2" stroke-width="1"/>
 
   <text x="28" y="172" class="mono k">serving</text>
-  <text x="102" y="172" class="mono v"><tspan fill="#2c5ea8">SGLang</tspan> <tspan fill="#928374">·</tspan> vLLM <tspan fill="#928374">·</tspan> PD disaggregation</text>
+  <text x="102" y="172" class="mono v"><tspan fill="#2c5ea8">SGLang</tspan> <tspan fill="#928374">·</tspan> SMG (Rust) <tspan fill="#928374">·</tspan> vLLM <tspan fill="#928374">·</tspan> PD</text>
 
   <text x="28" y="196" class="mono k">kernels</text>
   <text x="102" y="196" class="mono v">Triton <tspan fill="#928374">·</tspan> CUDA <tspan fill="#928374">·</tspan> Ascend NPU (<tspan fill="#b85420">torch_npu</tspan>)</text>
