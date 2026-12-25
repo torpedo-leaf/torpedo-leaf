@@ -15,7 +15,7 @@
   <circle cx="24" cy="24" r="4" fill="#8f3f71"/>
   <text x="36" y="28" class="mono idx" fill="#8f3f71">03 / UPSTREAM CONTRIBUTIONS</text>
   <rect x="774" y="14" width="64" height="19" rx="9.5" fill="#ddebe2" stroke="#3f7856" stroke-width="1"/>
-  <text x="806.0" y="27" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#3f7856">15 open</text>
+  <text x="806.0" y="27" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#3f7856">20 open</text>
   <rect x="694" y="14" width="72" height="19" rx="9.5" fill="#eedce8" stroke="#8f3f71" stroke-width="1"/>
   <text x="730.0" y="27" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#8f3f71">6 merged</text>
   <line x1="20" y1="44" x2="840" y2="44" stroke="#e2d7c2" stroke-width="1"/>
