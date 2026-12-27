@@ -4,6 +4,13 @@
   "prs": [
     {
       "repo": "sgl-project/sglang",
+      "number": 58389,
+      "title": "[Fix] kda: Guard FlashInfer and tree/NGRAM verify under ReplaySSM spec",
+      "merged_at": "2026-12-27T00:37:48Z",
+      "url": "https://github.com/sgl-project/sglang/pull/58389"
+    },
+    {
+      "repo": "sgl-project/sglang",
       "number": 54353,
       "title": "[Fix] custom-all-reduce: hash UUID/MIG P2P cache filenames and scope NVML init",
       "merged_at": "2026-12-22T12:21:56Z",
