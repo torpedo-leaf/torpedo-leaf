@@ -97,83 +97,17 @@ def truncate(text: str, max_len: int) -> str:
 
 
 def render_hero(t: dict[str, str]) -> str:
-    # Right panel: x=474..836 (w=362), y=50..236 (h=186)
-    # Bottom Paged-KV micro-diagram: 5 slots (w=36, gap=7 => total 208) at x=604..812
-    cell_w, cell_h, gap = 36, 20, 7
-    x0 = 604
-    y_log = 152
-    y_phys = 202
-
-    logical = [
-        ("p0", "aqua"),
-        ("p1", None),
-        ("p2", "cobalt"),
-        ("p3", "cobalt"),
-        ("p4", "sage"),
-    ]
-    physical = [
-        ("b0", None),
-        ("b1", "cobalt"),
-        ("b2", "sage"),
-        ("b3", "aqua"),
-        ("b4", "cobalt"),
-    ]
-    routes = [
-        (0, 3, "aqua"),
-        (2, 1, "cobalt"),
-        (3, 4, "cobalt"),
-        (4, 2, "sage"),
-    ]
-
-    def cx(idx: int) -> float:
-        return x0 + idx * (cell_w + gap) + cell_w / 2
-
-    route_els = []
-    for src, dst, ckey in routes:
-        x1, y1 = cx(src), y_log + cell_h
-        x2, y2 = cx(dst), y_phys
-        ym = (y1 + y2) / 2
-        route_els.append(
-            f'  <path d="M {x1:.1f} {y1} C {x1:.1f} {ym:.1f}, {x2:.1f} {ym:.1f}, {x2:.1f} {y2}" '
-            f'fill="none" stroke="{t[ckey]}" stroke-width="1.35" stroke-opacity="0.72"/>'
-        )
-        route_els.append(f'  <circle cx="{x2:.1f}" cy="{y2}" r="2.1" fill="{t[ckey]}"/>')
-
-    def render_cells(items: list[tuple[str, str | None]], y_top: int) -> str:
-        els = []
-        for idx, (label, ckey) in enumerate(items):
-            x = x0 + idx * (cell_w + gap)
-            if ckey:
-                fill, stroke, txt, sw, fw = t[f"{ckey}_bg"], t[ckey], t[ckey], "1.2", "600"
-            else:
-                fill, stroke, txt, sw, fw = t["cell_off_fill"], t["cell_off_stroke"], t["cell_off_text"], "1", "400"
-            els.append(
-                f'  <rect x="{x}" y="{y_top}" width="{cell_w}" height="{cell_h}" rx="4" '
-                f'fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
-            )
-            els.append(
-                f'  <text x="{x + cell_w / 2:.1f}" y="{y_top + 13.5:.1f}" text-anchor="middle" '
-                f'class="mono" font-size="10.5" fill="{txt}" font-weight="{fw}">{label}</text>'
-            )
-        return "\n".join(els)
-
-    routes_svg = "\n".join(route_els)
-    logical_svg = render_cells(logical, y_log)
-    physical_svg = render_cells(physical, y_phys)
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="860" height="252" viewBox="0 0 860 252" role="img" aria-label="torpedo_leaf — LLM Inference Infra &amp; Agent Engineering">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="860" height="164" viewBox="0 0 860 164" role="img" aria-label="torpedo_leaf — LLM Inference Infra &amp; Agent Engineering">
   <defs>
     <style>{COMMON_FONT_CSS}
       .title {{ font-size: 12px; fill: {t["title"]}; }}
       .pill {{ font-size: 10.5px; fill: {t["dim"]}; letter-spacing: 0.08em; }}
-      .prompt {{ font-size: 12.5px; fill: {t["muted"]}; }}
+      .prompt {{ font-size: 12px; fill: {t["muted"]}; }}
       .handle {{ font-size: 25px; font-weight: 700; fill: {t["primary"]}; letter-spacing: -0.02em; }}
       .login {{ font-size: 13px; fill: {t["muted"]}; }}
-      .tagline {{ font-size: 13.5px; fill: {t["secondary"]}; }}
-      .k {{ font-size: 12px; fill: {t["dim"]}; }}
-      .v {{ font-size: 12px; fill: {t["primary"]}; }}
-      .sec {{ font-size: 10px; font-weight: 600; fill: {t["dim"]}; letter-spacing: 0.1em; }}
-      .rowlbl {{ font-size: 10px; fill: {t["muted"]}; letter-spacing: 0.04em; }}
+      .tagline {{ font-size: 13px; fill: {t["secondary"]}; }}
+      .k {{ font-size: 11.5px; fill: {t["dim"]}; }}
+      .v {{ font-size: 11.5px; fill: {t["primary"]}; }}
       @keyframes blink {{
         0%, 49% {{ opacity: 1; }}
         50%, 100% {{ opacity: 0; }}
@@ -183,71 +117,39 @@ def render_hero(t: dict[str, str]) -> str:
   </defs>
 
   <!-- Outer Frame -->
-  <rect x="0.5" y="0.5" width="859" height="251" rx="12" fill="{t["bg"]}"/>
+  <rect x="0.5" y="0.5" width="859" height="163" rx="12" fill="{t["bg"]}"/>
   <path d="M 1 12 Q 1 1 12 1 L 848 1 Q 859 1 859 12 L 859 36 L 1 36 Z" fill="{t["bar"]}"/>
   <line x1="1" y1="36" x2="859" y2="36" stroke="{t["border"]}" stroke-width="1"/>
-  <rect x="0.5" y="0.5" width="859" height="251" rx="12" fill="none" stroke="{t["border"]}" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="859" height="163" rx="12" fill="none" stroke="{t["border"]}" stroke-width="1"/>
 
   <!-- Window Controls & Header -->
   <circle cx="22" cy="18.5" r="5" fill="{t["dot_r"]}" opacity="0.82"/>
   <circle cx="39" cy="18.5" r="5" fill="{t["dot_y"]}" opacity="0.82"/>
   <circle cx="56" cy="18.5" r="5" fill="{t["dot_g"]}" opacity="0.82"/>
   <text x="430" y="22.5" text-anchor="middle" class="mono title">torpedo_leaf@workshop — ~/llm-infra</text>
-  <text x="838" y="22" text-anchor="end" class="mono pill">GPU · NPU · AGENT</text>
+  <text x="838" y="22" text-anchor="end" class="mono pill">SERVING · KERNELS · AGENT</text>
 
   <!-- Left Column: Identity -->
   <text x="28" y="68" class="mono prompt"><tspan fill="{t["sage"]}">$</tspan> whoami --workshop</text>
-  <rect x="168" y="57" width="7" height="13" rx="1" fill="{t["sage"]}" class="cursor"/>
+  <rect x="167" y="57.5" width="7" height="12.5" rx="1" fill="{t["sage"]}" class="cursor"/>
 
   <text x="28" y="106" class="sans handle">torpedo_leaf</text>
   <text x="192" y="105" class="mono login">/ torpedo-leaf</text>
 
-  <text x="28" y="130" class="sans tagline">LLM Inference Infra &amp; Serving  <tspan fill="{t["dim"]}">·</tspan>  Agent Engineering</text>
+  <text x="28" y="132" class="sans tagline">LLM Inference Infra &amp; Serving  <tspan fill="{t["dim"]}">·</tspan>  Agent Engineering</text>
 
-  <line x1="28" y1="147" x2="452" y2="147" stroke="{t["divider"]}" stroke-width="1"/>
+  <!-- Center Hairline Divider (aligned with 2-column Bento gutter below) -->
+  <line x1="430" y1="54" x2="430" y2="144" stroke="{t["divider"]}" stroke-width="1"/>
 
-  <text x="28" y="172" class="mono k">serving</text>
-  <text x="102" y="172" class="mono v"><tspan fill="{t["cobalt"]}">SGLang</tspan> <tspan fill="{t["dim"]}">·</tspan> SMG (Rust) <tspan fill="{t["dim"]}">·</tspan> vLLM <tspan fill="{t["dim"]}">·</tspan> PD</text>
+  <!-- Right Column: Concise Spec -->
+  <text x="456" y="74" class="mono k">serving</text>
+  <text x="522" y="74" class="mono v"><tspan fill="{t["cobalt"]}">SGLang</tspan> <tspan fill="{t["dim"]}">·</tspan> SMG <tspan fill="{t["dim"]}">·</tspan> vLLM</text>
 
-  <text x="28" y="196" class="mono k">kernels</text>
-  <text x="102" y="196" class="mono v">Triton <tspan fill="{t["dim"]}">·</tspan> CUDA <tspan fill="{t["dim"]}">·</tspan> Ascend NPU (<tspan fill="{t["terra"]}">torch_npu</tspan>)</text>
+  <text x="456" y="103" class="mono k">kernels</text>
+  <text x="522" y="103" class="mono v"><tspan fill="{t["terra"]}">CUDA</tspan> <tspan fill="{t["dim"]}">·</tspan> Triton <tspan fill="{t["dim"]}">·</tspan> CANN</text>
 
-  <text x="28" y="220" class="mono k">ethos</text>
-  <text x="102" y="220" class="mono v"><tspan fill="{t["sage"]}">evidence over claims</tspan> <tspan fill="{t["dim"]}">·</tspan> tight scope <tspan fill="{t["dim"]}">·</tspan> open</text>
-
-  <!-- Right Column: PD Disaggregation + Paged-KV Visual Motif -->
-  <rect x="474" y="50" width="362" height="186" rx="8" fill="{t["panel"]}" stroke="{t["panel_border"]}" stroke-width="1"/>
-
-  <text x="490" y="70" class="mono sec">SERVING TOPOLOGY</text>
-  <text x="820" y="70" text-anchor="end" class="mono sec" fill="{t["muted"]}">PD + PAGED-KV</text>
-
-  <!-- Top Mini-Flow: Prefill -> KV Transfer -> Decode -->
-  <rect x="490" y="84" width="90" height="36" rx="6" fill="{t["terra_bg"]}" stroke="{t["terra"]}" stroke-width="1.2"/>
-  <text x="535" y="100" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="{t["terra"]}">PREFILL</text>
-  <text x="535" y="113" text-anchor="middle" class="mono" font-size="9.5" fill="{t["muted"]}">KV write</text>
-
-  <line x1="580" y1="102" x2="612" y2="102" stroke="{t["aqua"]}" stroke-width="1.3" stroke-dasharray="3 2.5"/>
-  <polygon points="612,98.5 619,102 612,105.5" fill="{t["aqua"]}"/>
-
-  <rect x="620" y="88" width="76" height="28" rx="14" fill="{t["aqua_bg"]}" stroke="{t["aqua"]}" stroke-width="1.1"/>
-  <text x="658" y="105.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="{t["aqua"]}">KV XFER</text>
-
-  <line x1="696" y1="102" x2="723" y2="102" stroke="{t["aqua"]}" stroke-width="1.3" stroke-dasharray="3 2.5"/>
-  <polygon points="723,98.5 730,102 723,105.5" fill="{t["aqua"]}"/>
-
-  <rect x="731" y="84" width="89" height="36" rx="6" fill="{t["cobalt_bg"]}" stroke="{t["cobalt"]}" stroke-width="1.2"/>
-  <text x="775.5" y="100" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="{t["cobalt"]}">DECODE</text>
-  <text x="775.5" y="113" text-anchor="middle" class="mono" font-size="9.5" fill="{t["muted"]}">paged read</text>
-
-  <line x1="490" y1="134" x2="820" y2="134" stroke="{t["divider"]}" stroke-width="1"/>
-
-  <!-- Bottom Paged-KV Indirection -->
-  <text x="490" y="165.5" class="mono rowlbl">LOGICAL</text>
-  <text x="490" y="215.5" class="mono rowlbl">PHYS KV</text>
-
-{routes_svg}
-{logical_svg}
-{physical_svg}
+  <text x="456" y="132" class="mono k">ethos</text>
+  <text x="522" y="132" class="mono v"><tspan fill="{t["sage"]}">evidence over claims</tspan> <tspan fill="{t["dim"]}">·</tspan> tight scope <tspan fill="{t["dim"]}">·</tspan> open</text>
 </svg>
 '''
 
@@ -274,7 +176,7 @@ def render_track_infra(t: dict[str, str]) -> str:
 
   <!-- Structured Spec -->
   <text x="22" y="66" class="mono k">stack</text>
-  <text x="94" y="66" class="mono v" fill="{t["primary"]}">SGLang <tspan fill="{t["dim"]}">·</tspan> SMG <tspan fill="{t["dim"]}">·</tspan> vLLM <tspan fill="{t["dim"]}">·</tspan> Triton <tspan fill="{t["dim"]}">·</tspan> NPU</text>
+  <text x="94" y="66" class="mono v" fill="{t["primary"]}">SGLang <tspan fill="{t["dim"]}">·</tspan> SMG <tspan fill="{t["dim"]}">·</tspan> vLLM <tspan fill="{t["dim"]}">·</tspan> CUDA <tspan fill="{t["dim"]}">·</tspan> Triton <tspan fill="{t["dim"]}">·</tspan> CANN</text>
 
   <text x="22" y="88" class="mono k">public</text>
   <text x="94" y="88" class="mono v" fill="{t["cobalt"]}" font-weight="600">minimax-m4-architecture-analysis ↗</text>
