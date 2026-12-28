@@ -33,7 +33,7 @@ def _github_search(query_str: str, token: str | None, per_page: int = 50) -> dic
         return json.loads(resp.read().decode("utf-8"))
 
 
-def fetch_merged_upstream_prs(username: str, token: str | None) -> list[dict]:
+def fetch_merged_upstream_prs(username: str, token: str | None) -> tuple[list[dict], int]:
     payload = _github_search(f"type:pr author:{username} is:merged -user:{username}", token, per_page=50)
 
     prs = []
@@ -56,7 +56,8 @@ def fetch_merged_upstream_prs(username: str, token: str | None) -> list[dict]:
         )
 
     prs.sort(key=lambda p: p["merged_at"], reverse=True)
-    return prs
+    merged_count = max(int(payload.get("total_count", len(prs))), len(prs))
+    return prs, merged_count
 
 
 def fetch_open_upstream_pr_count(username: str, token: str | None) -> int:
@@ -66,9 +67,14 @@ def fetch_open_upstream_pr_count(username: str, token: str | None) -> int:
 
 def main() -> None:
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    prs = fetch_merged_upstream_prs(USERNAME, token)
+    prs, merged_count = fetch_merged_upstream_prs(USERNAME, token)
     open_count = fetch_open_upstream_pr_count(USERNAME, token)
-    new_data = {"username": USERNAME, "open_count": open_count, "prs": prs}
+    new_data = {
+        "username": USERNAME,
+        "merged_count": merged_count,
+        "open_count": open_count,
+        "prs": prs,
+    }
 
     old_data = None
     if DATA_PATH.exists():
@@ -80,9 +86,9 @@ def main() -> None:
     if old_data != new_data:
         DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
         DATA_PATH.write_text(json.dumps(new_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"Updated {DATA_PATH} with {len(prs)} merged and {open_count} open upstream PR(s).")
+        print(f"Updated {DATA_PATH} with {merged_count} merged and {open_count} open upstream PR(s).")
     else:
-        print(f"No upstream PR changes ({len(prs)} merged, {open_count} open).")
+        print(f"No upstream PR changes ({merged_count} merged, {open_count} open).")
 
     subprocess.run([sys.executable, str(RENDER_SCRIPT)], check=True)
 

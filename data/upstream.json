@@ -1,7 +1,15 @@
 {
   "username": "torpedo-leaf",
-  "open_count": 20,
+  "merged_count": 8,
+  "open_count": 19,
   "prs": [
+    {
+      "repo": "smg-project/smg",
+      "number": 12612,
+      "title": "fix(routing): key Decisions requests on their images",
+      "merged_at": "2026-12-28T16:00:20Z",
+      "url": "https://github.com/smg-project/smg/pull/12612"
+    },
     {
       "repo": "sgl-project/sglang",
       "number": 58389,
