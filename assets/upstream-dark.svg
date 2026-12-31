@@ -15,7 +15,7 @@
   <circle cx="24" cy="24" r="4" fill="#d3869b"/>
   <text x="36" y="28" class="mono"><tspan class="idx" fill="#d3869b">03 / UPSTREAM CONTRIBUTIONS</tspan><tspan font-size="10" font-weight="400" letter-spacing="0.02em" fill="#665c54">  ·  shipped in </tspan><tspan font-size="10" font-weight="400" letter-spacing="0.02em" fill="#8a8279">SGLang v1.0.1 · SMG v1.17.0</tspan></text>
   <rect x="774" y="14" width="64" height="19" rx="9.5" fill="#222f24" stroke="#8ec07c" stroke-width="1"/>
-  <text x="806.0" y="27" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#8ec07c">22 open</text>
+  <text x="806.0" y="27" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#8ec07c">21 open</text>
   <rect x="694" y="14" width="72" height="19" rx="9.5" fill="#322229" stroke="#d3869b" stroke-width="1"/>
   <text x="730.0" y="27" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#d3869b">8 merged</text>
   <line x1="20" y1="44" x2="840" y2="44" stroke="#32302f" stroke-width="1"/>
